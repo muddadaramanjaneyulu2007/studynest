@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StudyNest</title><meta name="theme-color" content="#2563c9">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f2f8ff;color:#18304f;font:17px/1.5 "Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:auto;padding:16px}h1{margin:0;color:#2563c9}h2{font-size:1.15rem;margin:0 0 10px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+section{background:#fff;border:2px solid #d6e6fb;border-radius:18px;padding:16px;margin-bottom:14px}
+button,input,textarea{font:inherit;color:inherit;background:#fff;border:2px solid #c5dbf8;border-radius:12px;padding:10px;max-width:100%}
+button{cursor:pointer}.go,nav .on{background:#2563c9;border-color:#2563c9;color:#fff;font-weight:600}
+.full{display:block;width:100%;margin-top:8px}ul{list-style:none;padding:0;margin:0}
+li{border-top:2px solid #eaf2fd;padding:10px 0;overflow-wrap:anywhere}li div{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}li button{padding:4px 10px;font-size:.9rem}
+.scene{height:200px;display:grid;place-items:center;perspective:600px;position:relative}
+.ball{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff3bd,#ffb627 55%,#ff8a3d)}
+.ring{position:absolute;width:210px;height:210px;border:8px solid #6aa8ff;border-radius:50%;transform:rotateX(72deg);animation:spin 9s linear infinite;border-top-color:#38c9a7}
+@keyframes spin{to{transform:rotateX(72deg) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+#time{font-size:3.2rem;font-weight:700;text-align:center}textarea{width:100%;min-height:220px}
+#ring{position:fixed;inset:0;background:#fff7d6;display:grid;place-content:center;text-align:center;padding:24px;z-index:2}
+</style></head><body><main>
+<p style="margin:0 0 10px;padding:10px;text-align:center;font-weight:700;background:#ffe08a;border:2px solid #ffb627;border-radius:14px">FOUNDER: MUDDADA RAMANJANEYULU</p>
+<h1>StudyNest</h1><div id="streak"></div>
+<nav><button data-v="today">Today</button><button data-v="plan">Plan</button><button data-v="notes">Notes</button><button data-v="progress">Progress</button></nav>
+<div id="today"><section><h2>⏰ Quick alarm</h2><form id="quick">
+<label>Ring at<input class="full" type="time" id="qtime" required></label>
+<label>To study<input class="full" id="qwhat" placeholder="Example: Maths unit 2" required></label>
+<button class="go full">Set alarm</button></form><p id="qsaid" role="status"></p></section><section><h2>Today's plan</h2><ul id="todayList"></ul><button class="full" id="sound">Test alarm sound</button></section>
+<section><h2>Focus timer</h2><div class="scene"><div class="ball"></div><div class="ring"></div></div><div id="time">25:00</div>
+<button class="go full" id="start">Start 25 minutes</button></section></div>
+<div id="plan"><section><h2>Plan a study session</h2><form id="add">
+<label>What will you study?<input class="full" id="what" required></label>
+<label>When?<input class="full" type="datetime-local" id="at" required></label>
+<p><label><input type="checkbox" id="weekly"> Repeat every week</label></p><button class="go full">Add to plan</button></form></section>
+<section><h2>All plans</h2><ul id="allList"></ul></section></div>
+<div id="notes"><section><h2>Notes</h2><textarea id="note" placeholder="Write anything you want to remember"></textarea></section></div>
+<div id="progress"><section><h2>Your last 7 days</h2><ul id="week"></ul></section></div>
+</main>
+<div id="ring" hidden><h2 id="msg"></h2><button class="go full" id="ok">Stop alarm</button><button class="full" id="snooze">Remind me in 5 minutes</button></div>
+<script>
+const $=id=>document.getElementById(id);
+let d={plans:[],note:"",log:{}};
+try{Object.assign(d,JSON.parse(localStorage.nest||"{}"))}catch(e){}
+const store=()=>{try{localStorage.nest=JSON.stringify(d)}catch(e){alert("Could not save on this device.")}};
+const day=x=>new Date(x).toLocaleDateString("en-CA"),ago=n=>{const x=new Date();x.setDate(x.getDate()-n);return x};
+function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
+function btn(text,fn){const b=el("button",text);b.onclick=fn;return b}
+function view(v){["today","plan","notes","progress"].forEach(i=>$(i).hidden=i!==v);document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.v===v?"on":"")}
+function calendar(p){const f=p.at.replace(/[-:]/g,"")+"00",name=p.what.replace(/[\\;,]/g,"\\$&");
+  const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:StudyNest","BEGIN:VEVENT","UID:"+p.id+"@studynest","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"DTSTART:"+f,"DURATION:PT30M","SUMMARY:Study: "+name,...(p.weekly?["RRULE:FREQ=WEEKLY"]:[]),"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Time to study","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=el("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="study.ics";a.click()}
+function done(p){const k=day(new Date());d.log[k]=(d.log[k]||0)+1;
+  if(p.weekly){const x=new Date(p.at);x.setDate(x.getDate()+7);p.at=day(x)+p.at.slice(10);p.snooze=0}else p.done=true;store();draw()}
+function draw(){
+  const sorted=[...d.plans].filter(p=>!p.done).sort((a,b)=>a.at.localeCompare(b.at));
+  for(const [id,list] of [["todayList",sorted.filter(p=>day(p.at)<=day(new Date()))],["allList",sorted]]){$(id).textContent="";
+    list.forEach(p=>{const li=el("li"),row=el("div");li.append(el("strong",p.what),el("br"),new Date(p.at).toLocaleString([],{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+(p.weekly?", every week":""));
+      row.append(btn("Done",()=>done(p)),btn("Add to calendar",()=>calendar(p)),btn("Delete",()=>{d.plans=d.plans.filter(q=>q!==p);store();draw()}));li.append(row);$(id).append(li)});
+    if(!list.length)$(id).append(el("li","Nothing here yet. Open Plan to add a session."))}
+  $("week").textContent="";for(let n=6;n>=0;n--){const c=d.log[day(ago(n))]||0;$("week").append(el("li",ago(n).toLocaleDateString([],{weekday:"long"})+": "+(c?"⭐".repeat(Math.min(c,10))+" "+c+" done":"none")))}
+  let s=0,n=d.log[day(new Date())]?0:1;while(d.log[day(ago(n))]){s++;n++}$("streak").textContent=s+" day streak";
+}
+let audio,beeper,current,end=0;
+function unlock(){audio=audio||new AudioContext();audio.resume()}
+function beep(){if(!audio)return;const o=audio.createOscillator();o.frequency.value=880;o.connect(audio.destination);o.start();o.stop(audio.currentTime+.4)}
+function ring(text,p){current=p;$("msg").textContent=text;$("ring").hidden=false;clearInterval(beeper);let i=0;
+  beeper=setInterval(()=>{beep();navigator.vibrate?.(400);if(i++%8===0&&window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(text))},800);
+  if(window.Notification?.permission==="granted")navigator.serviceWorker?.ready.then(r=>r.showNotification(text))}
+function quiet(){clearInterval(beeper);window.speechSynthesis?.cancel();$("ring").hidden=true}
+$("ok").onclick=quiet;
+$("snooze").onclick=()=>{if(current){current.snooze=Date.now()+300000;current.rang="";store()}else end=Date.now()+300000;quiet()};
+$("sound").onclick=()=>{unlock();beep();window.Notification?.requestPermission();};
+document.addEventListener("pointerdown",unlock,{once:true});
+$("quick").onsubmit=e=>{e.preventDefault();unlock();window.Notification?.requestPermission();const what=$("qwhat").value.trim();if(!what)return;const x=new Date(),[h,m]=$("qtime").value.split(":");x.setHours(+h,+m,0,0);if(x<=new Date())x.setDate(x.getDate()+1);
+  d.plans.push({id:Date.now(),what,at:day(x)+"T"+$("qtime").value});store();e.target.reset();draw();$("qsaid").textContent="Alarm set for "+x.toLocaleString([],{weekday:"long",hour:"numeric",minute:"2-digit"})+". Keep the app open."};
+$("start").onclick=()=>{unlock();if(end){end=0;$("time").textContent="25:00";$("start").textContent="Start 25 minutes"}else{end=Date.now()+1500000;$("start").textContent="Stop timer"}};
+setInterval(()=>{const now=Date.now();
+  if(end){const s=Math.max(0,Math.ceil((end-now)/1000));$("time").textContent=(s/60|0)+":"+String(s%60).padStart(2,"0");
+    if(!s){end=0;$("start").textContent="Start 25 minutes";ring("Well done. Take a short break.")}}
+  if(!$("ring").hidden)return;
+  const p=d.plans.find(p=>!p.done&&p.rang!==p.at&&now>=(p.snooze||+new Date(p.at))&&now-(p.snooze||+new Date(p.at))<3600000);
+  if(p){p.rang=p.at;p.snooze=0;store();ring("Your time is now to prepare "+p.what,p)}},500);
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>view(b.dataset.v));
+$("add").onsubmit=e=>{e.preventDefault();unlock();const what=$("what").value.trim();if(!what)return;d.plans.push({id:Date.now(),what,at:$("at").value,weekly:$("weekly").checked});store();e.target.reset();draw();view("today")};
+$("note").value=d.note;$("note").oninput=()=>{d.note=$("note").value;store()};
+view("today");draw();
+navigator.serviceWorker?.register("sw.js").catch(()=>{});
+</script></body></html>
