@@ -12,9 +12,13 @@ main{max-width:640px;margin:auto;padding:16px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 10px}
 h1{margin:0;font-size:1.75rem;letter-spacing:-.02em;color:var(--pri);line-height:1.1}
 h2{font-size:1.08rem;font-weight:750;margin:0 0 12px;color:#102a4e}
-#streak{padding:6px 12px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-weight:700;font-size:.88rem;white-space:nowrap}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 16px;padding:5px;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);backdrop-filter:blur(8px);position:sticky;top:max(8px,env(safe-area-inset-top));z-index:1}
-nav button{border:0;background:transparent;color:var(--muted);padding:9px 6px;border-radius:12px;font-weight:650;font-size:.94rem;position:relative;transition:background .15s,color .15s}
+#streak{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:#f1f5f9;border:1px solid #cbd5e1;color:#475569;font-weight:750;font-size:.88rem;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+#streak .flame{width:17px;height:17px;display:block}
+#streak.streak-on{background:linear-gradient(135deg,#fff7ed,#ffedd5);border-color:#fb923c;color:#c2410c;box-shadow:0 3px 12px rgba(249,115,22,.18)}
+#streak.streak-on .flame{animation:flicker 1.4s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.12,1.16) rotate(3deg)}}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 16px;padding:5px;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);backdrop-filter:blur(8px);position:sticky;top:max(8px,env(safe-area-inset-top));z-index:1}
+nav button{border:0;background:transparent;color:var(--muted);padding:9px 3px;border-radius:12px;font-weight:650;font-size:.86rem;position:relative;transition:background .15s,color .15s}
 nav button:hover{background:#eff6ff;color:var(--pri)}
 nav .on{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.28)}
 nav button[data-badge]::after{content:attr(data-badge);position:absolute;top:2px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font-size:.7rem;line-height:18px;font-weight:800}
@@ -61,7 +65,31 @@ li small{display:block;color:var(--muted);margin-top:4px;font-size:.82rem}
 .scene{height:190px;display:grid;place-items:center;perspective:620px;position:relative}
 .ball{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fef9c3,#fbbf24 52%,#f97316);box-shadow:0 0 38px rgba(251,191,36,.52)}
 .ring{position:absolute;width:206px;height:206px;border:7px solid #60a5fa;border-radius:50%;transform:rotateX(72deg);animation:spin 8s linear infinite;border-top-color:#14b8a6;border-right-color:#a78bfa}
-@keyframes spin{to{transform:rotateX(72deg) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+@keyframes spin{to{transform:rotateX(72deg) rotate(360deg)}}
+#nestCard{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fffdf5,#eff6ff 60%,#ecfdf5);border-color:#bfdbfe;padding:14px 16px}
+.nest-art{position:relative;width:88px;height:76px;flex:0 0 88px;display:grid;place-items:center}
+.nest-art svg{width:88px;height:76px;overflow:visible}
+.nest-info{flex:1;min-width:0}
+.nest-info strong{display:block;font-size:1rem;color:#102a4e}
+.nest-info small{display:block;color:var(--muted);font-size:.83rem;margin-top:2px}
+#nestCard.nest-bump{animation:nestBump .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes nestBump{0%{transform:scale(1)}35%{transform:scale(1.03)}70%{transform:scale(.99)}100%{transform:scale(1)}}
+.spark{position:absolute;left:50%;top:45%;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:spark .68s ease-out forwards}
+@keyframes spark{0%{transform:translate(-50%,-50%) scale(.8);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
+#pop{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#10b981,#0d9488);color:#fff;font-weight:800;font-size:.92rem;box-shadow:0 10px 24px rgba(13,148,136,.32);z-index:5;pointer-events:none;white-space:nowrap}
+#pop.show{animation:popUp 1.5s ease forwards}
+@keyframes popUp{0%{transform:translate(-50%,16px) scale(.9);opacity:0}14%{transform:translate(-50%,0) scale(1.04);opacity:1}26%{transform:translate(-50%,0) scale(1);opacity:1}80%{transform:translate(-50%,-6px);opacity:1}100%{transform:translate(-50%,-18px);opacity:0}}
+.learn-grid{display:grid;gap:12px}
+.subj{margin-bottom:0;border-top:4px solid var(--sc,var(--pri))}
+.subj h3{margin:0 0 10px;font-size:1.05rem;color:#102a4e;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.subj h3 span{font-size:.74rem;font-weight:750;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:var(--muted)}
+.res-list{display:grid;gap:8px}
+.res{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid #e2ecfc;background:#f8fbff;color:var(--ink);text-decoration:none;font-weight:650;transition:border-color .15s,background .15s,transform .1s}
+.res:hover{border-color:var(--sc,var(--pri));background:#fff;transform:translateY(-1px)}
+.res:focus-visible{outline:3px solid rgba(37,99,235,.22);outline-offset:1px}
+.res small{display:block;font-weight:500;font-size:.79rem;color:var(--muted)}
+.res b{color:var(--sc,var(--pri));font-size:1rem;flex:0 0 auto}
+@media(prefers-reduced-motion:reduce){.ring,#streak.streak-on .flame,#nestCard.nest-bump,#pop.show,.spark{animation:none!important}}
 #time{font-size:3.1rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
 textarea{width:100%;min-height:220px;resize:vertical}
 #ring{position:fixed;inset:0;background:radial-gradient(circle,#fef9c3,#fde68a 65%,#fcd34d);display:grid;place-content:center;gap:10px;text-align:center;padding:24px;z-index:2}
@@ -70,8 +98,8 @@ textarea{width:100%;min-height:220px;resize:vertical}
 </style></head><body><main>
 <p class="founder">FOUNDER: MUDDADA RAMANJANEYULU</p>
 <header><h1>StudyNest</h1><div id="streak"></div></header>
-<nav><button data-v="today">Today</button><button data-v="plan">Plan</button><button data-v="notes">Notes</button><button data-v="progress">Progress</button></nav>
-<div id="today"><section id="goalBanner" hidden></section><section id="revBanner" hidden><h2>🔁 Revisions due</h2><ul id="revDueList"></ul></section><section id="weakBanner" hidden></section><section><h2>⏰ Quick alarm</h2><form id="quick">
+<nav><button data-v="today">Today</button><button data-v="plan">Plan</button><button data-v="learn">Learn</button><button data-v="notes">Notes</button><button data-v="progress">Progress</button></nav>
+<div id="today"><section id="nestCard"><div class="nest-art" id="nestArt" aria-hidden="true"></div><div class="nest-info"><strong id="nestTitle">Your nest</strong><small id="nestSub"></small><div class="bar"><i id="nestBar" class="ok" style="width:0%"></i></div></div></section><section id="goalBanner" hidden></section><section id="revBanner" hidden><h2>🔁 Revisions due</h2><ul id="revDueList"></ul></section><section id="weakBanner" hidden></section><section><h2>⏰ Quick alarm</h2><form id="quick">
 <label>Ring at<input class="full" type="time" id="qtime" required></label>
 <label>To study<input class="full" id="qwhat" placeholder="Example: Maths unit 2" required></label>
 <button class="go full">Set alarm</button></form><p id="qsaid" role="status"></p></section><section><h2>Today's plan</h2><ul id="todayList"></ul><button class="full" id="sound">Test alarm sound</button></section>
@@ -88,6 +116,30 @@ textarea{width:100%;min-height:220px;resize:vertical}
 <label>When?<input class="full" type="datetime-local" id="at" required></label>
 <p><label><input type="checkbox" id="weekly"> Repeat every week</label></p><button class="go full">Add to plan</button></form></section>
 <section><h2>All plans</h2><ul id="allList"></ul></section><section><h2>Revision schedule (1, 3, 7, 21 days)</h2><ul id="revUpList"></ul></section></div>
+<div id="learn" hidden><div class="learn-grid">
+<section class="subj" style="--sc:#2563eb"><h3>DSA <span>4 resources</span></h3><div class="res-list">
+<a class="res" href="https://visualgo.net/" target="_blank" rel="noopener noreferrer"><div>VisuAlgo<small>Interactive algorithm visualizations</small></div><b>↗</b></a>
+<a class="res" href="https://neetcode.io/" target="_blank" rel="noopener noreferrer"><div>NeetCode<small>Structured coding roadmaps &amp; practice</small></div><b>↗</b></a>
+<a class="res" href="https://takeuforward.org" target="_blank" rel="noopener noreferrer"><div>take U forward<small>Striver's A2Z DSA sheets &amp; guides</small></div><b>↗</b></a>
+<a class="res" href="https://www.youtube.com/@abdul_bari" target="_blank" rel="noopener noreferrer"><div>Abdul Bari<small>YouTube · Algorithms explained clearly</small></div><b>↗</b></a>
+</div></section>
+<section class="subj" style="--sc:#7c3aed"><h3>GATE <span>3 resources</span></h3><div class="res-list">
+<a class="res" href="https://nptel.ac.in" target="_blank" rel="noopener noreferrer"><div>NPTEL<small>IIT &amp; IISc video lectures</small></div><b>↗</b></a>
+<a class="res" href="https://www.youtube.com/@GateSmashers" target="_blank" rel="noopener noreferrer"><div>Gate Smashers<small>YouTube · Core CS &amp; GATE prep</small></div><b>↗</b></a>
+<a class="res" href="https://www.nesoacademy.org" target="_blank" rel="noopener noreferrer"><div>Neso Academy<small>Engineering fundamentals &amp; courses</small></div><b>↗</b></a>
+</div></section>
+<section class="subj" style="--sc:#0d9488"><h3>Cybersecurity <span>2 resources</span></h3><div class="res-list">
+<a class="res" href="https://tryhackme.com" target="_blank" rel="noopener noreferrer"><div>TryHackMe<small>Hands-on browser labs &amp; paths</small></div><b>↗</b></a>
+<a class="res" href="https://www.professormesser.com" target="_blank" rel="noopener noreferrer"><div>Professor Messer<small>Free A+, Network+, Security+ training</small></div><b>↗</b></a>
+</div></section>
+<section class="subj" style="--sc:#d97706"><h3>ML <span>2 resources</span></h3><div class="res-list">
+<a class="res" href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer"><div>Kaggle Learn<small>Short hands-on ML micro-courses</small></div><b>↗</b></a>
+<a class="res" href="https://www.youtube.com/@statquest" target="_blank" rel="noopener noreferrer"><div>StatQuest<small>YouTube · Visual stats &amp; ML concepts</small></div><b>↗</b></a>
+</div></section>
+<section class="subj" style="--sc:#0284c7"><h3>Mechanical and Civil <span>1 resource</span></h3><div class="res-list">
+<a class="res" href="https://nptel.ac.in/courses" target="_blank" rel="noopener noreferrer"><div>NPTEL Courses<small>Filter by Mechanical or Civil Engineering</small></div><b>↗</b></a>
+</div></section>
+</div></div>
 <div id="notes"><section><h2>Notes</h2><textarea id="note" placeholder="Write anything you want to remember"></textarea></section></div>
 <div id="progress"><section><h2>Weak-topic tracker</h2><div id="scoreForm">
 <label>Topic<input class="full" id="stopic" list="topicList" placeholder="Pick or type a topic"></label><datalist id="topicList"></datalist>
@@ -97,6 +149,7 @@ textarea{width:100%;min-height:220px;resize:vertical}
 <p id="scoreMsg" role="status"></p></div><ul id="weakList"></ul></section><section><h2>Your last 7 days</h2><ul id="week"></ul></section></div>
 </main>
 <div id="ring" hidden><h2 id="msg"></h2><button class="go full" id="ok">Stop alarm</button><button class="full" id="snooze">Remind me in 5 minutes</button></div>
+<div id="pop" role="status" aria-live="polite" hidden></div>
 <script>
 const $=id=>document.getElementById(id);
 let d={plans:[],note:"",log:{},goal:{name:"",examDate:"",time:"18:00",topics:[]},revs:[],scores:{}};
@@ -110,7 +163,35 @@ const diffDays=(a,b)=>Math.round((parseDay(b)-parseDay(a))/864e5);
 const dayLabel=s=>parseDay(s).toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});
 function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
 function btn(text,fn){const b=el("button",text);b.onclick=fn;return b}
-function view(v){["today","plan","notes","progress"].forEach(i=>$(i).hidden=i!==v);document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.v===v?"on":"")}
+function view(v){["today","plan","learn","notes","progress"].forEach(i=>$(i).hidden=i!==v);document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.v===v?"on":"")}
+function flameSvg(on){return '<svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path fill="'+(on?"#f97316":"#94a3b8")+'" d="M12 2c.6 3.5-1.5 5.6-3.1 7.6C7.5 11.4 6.5 13 6.5 15a5.5 5.5 0 0 0 11 0c0-3.2-2-5.4-3.3-7.1-.2 1.7-1.1 2.7-1.9 3.2.5-3.2-.2-6.7-.3-9.1z"/>'+(on?'<path fill="#fde047" d="M12 11.5c.3 1.4-.6 2.3-1.2 3.1a2.5 2.5 0 1 0 3.7 2.8c.2-.9-.2-2-.9-2.9-.3.7-.7 1-1.1 1.1.2-1.4 0-3-.5-4.1z"/>':"")+'</svg>'}
+function nestStage(total){
+  if(total>=12)return{idx:4,name:"Thriving nest",next:null,pct:100};
+  if(total>=6)return{idx:3,name:"First hatchling",next:12,pct:Math.round((total-6)*100/6)};
+  if(total>=3)return{idx:2,name:"Cozy clutch",next:6,pct:Math.round((total-3)*100/3)};
+  if(total>=1)return{idx:1,name:"First egg",next:3,pct:Math.round((total-1)*100/2)};
+  return{idx:0,name:"Empty nest",next:1,pct:0};
+}
+function nestSvg(st){
+  const glow=st>=4?'<circle cx="44" cy="36" r="30" fill="#fef08a" opacity=".55"/>':"";
+  const leaves=st>=2?'<path d="M11 46c-6-5-6-12 1-12 4 0 7 6 5 12z" fill="#10b981"/><path d="M77 45c6-5 6-12-1-12-4 0-7 6-5 12z" fill="#10b981"/>':"";
+  const flowers=st>=3?'<circle cx="14" cy="37" r="3.2" fill="#f472b6"/><circle cx="74" cy="37" r="3.2" fill="#fb923c"/><circle cx="14" cy="37" r="1.2" fill="#fef9c3"/><circle cx="74" cy="37" r="1.2" fill="#fef9c3"/>':"";
+  const extra=st>=4?'<circle cx="23" cy="24" r="3" fill="#a78bfa"/><circle cx="65" cy="23" r="3" fill="#f472b6"/><circle cx="23" cy="24" r="1.1" fill="#fff"/><circle cx="65" cy="23" r="1.1" fill="#fff"/>':"";
+  const eggs=st===1?'<ellipse cx="44" cy="40" rx="8" ry="10.5" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>':
+    st===2?'<ellipse cx="33" cy="41" rx="7.5" ry="10" fill="#fde68a" stroke="#f59e0b" stroke-width="1.4"/><ellipse cx="55" cy="41" rx="7.5" ry="10" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.4"/><ellipse cx="44" cy="39" rx="8" ry="10.5" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>':"";
+  const bird1=st>=3?'<g><circle cx="'+(st>=4?36:44)+'" cy="36" r="10.5" fill="#fbbf24"/><circle cx="'+(st>=4?33:41)+'" cy="33.5" r="1.4" fill="#1e293b"/><polygon points="'+(st>=4?39:47)+',35 '+(st>=4?44:52)+',37 '+(st>=4?39:47)+',39" fill="#f97316"/><path d="M'+(st>=4?30:38)+' 27c1-3 3-4 4-4" stroke="#d97706" stroke-width="2" fill="none" stroke-linecap="round"/></g>':"";
+  const bird2=st>=4?'<g><circle cx="53" cy="37" r="9.5" fill="#38bdf8"/><circle cx="56" cy="34.5" r="1.3" fill="#0f172a"/><polygon points="50,36 45.5,38 50,40" fill="#f97316"/></g>':"";
+  const bowl='<path d="M12 45c4 19 60 19 64 0-12 6-52 6-64 0z" fill="#92400e"/><path d="M14 45c6 12 54 12 60 0" stroke="#b45309" stroke-width="3" fill="none"/><path d="M18 51c14 6 38 6 52 0" stroke="#d97706" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M24 56c12 4 28 4 40 0" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 47l10 2M78 46l-9 3" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 88 76">'+glow+leaves+flowers+extra+eggs+bird1+bird2+bowl+'</svg>';
+}
+let popT;
+function celebrate(msg){
+  const p=$("pop");p.textContent="✓ +1 "+msg;p.hidden=false;p.classList.remove("show");void p.offsetWidth;p.classList.add("show");
+  clearTimeout(popT);popT=setTimeout(()=>{p.hidden=true;p.classList.remove("show")},1550);
+  const nc=$("nestCard");nc.classList.remove("nest-bump");void nc.offsetWidth;nc.classList.add("nest-bump");
+  const art=$("nestArt"),cols=["#fbbf24","#10b981","#3b82f6","#f472b6","#f97316","#a78bfa"];
+  for(let i=0;i<6;i++){const sp=document.createElement("span"),a=i*Math.PI/3;sp.className="spark";sp.style.background=cols[i];sp.style.setProperty("--dx",Math.round(Math.cos(a)*36)+"px");sp.style.setProperty("--dy",Math.round(Math.sin(a)*28-8)+"px");art.append(sp);setTimeout(()=>sp.remove(),720)}
+}
 function calendar(p){const f=p.at.replace(/[-:]/g,"")+"00",name=p.what.replace(/[\\;,]/g,"\\$&");
   const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:StudyNest","BEGIN:VEVENT","UID:"+p.id+"@studynest","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"DTSTART:"+f,"DURATION:PT30M","SUMMARY:Study: "+name,...(p.weekly?["RRULE:FREQ=WEEKLY"]:[]),"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Time to study","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a=el("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="study.ics";a.click()}
@@ -130,7 +211,7 @@ function scheduleRevs(topic,base){const t=(topic||"").trim();if(!t)return;
   if(d.revs.some(r=>r.topic.toLowerCase()===t.toLowerCase()&&r.baseDate===base&&r.step===1))return;
   const uid=Date.now();REV_STEPS.forEach((step,i)=>d.revs.push({id:uid+"-"+step+"-"+i,topic:t,baseDate:base,step,dueDate:addDays(base,step),done:false}))}
 function done(p){const k=day(new Date());d.log[k]=(d.log[k]||0)+1;scheduleRevs(p.topic||p.what,k);
-  if(p.weekly){const x=new Date(p.at);x.setDate(x.getDate()+7);p.at=day(x)+p.at.slice(10);p.snooze=0}else p.done=true;store();draw()}
+  if(p.weekly){const x=new Date(p.at);x.setDate(x.getDate()+7);p.at=day(x)+p.at.slice(10);p.snooze=0}else p.done=true;store();draw();celebrate("Session done!")}
 function draw(){
   const today=day(new Date()),g=d.goal;
   if(g.name||g.examDate){const left=g.examDate?diffDays(today,g.examDate):null,rem=d.plans.filter(p=>p.source==="goal"&&!p.done).length;
@@ -151,7 +232,7 @@ function draw(){
   $("revBanner").hidden=!dueRevs.length;$("revDueList").textContent="";
   dueRevs.forEach(r=>{const li=el("li"),row=el("div"),late=r.dueDate<today;
     li.append(el("strong",r.topic),el("br"),(r.step?"Day "+r.step+" revision":"Focus revision")+" · "+(late?"Overdue ("+dayLabel(r.dueDate)+")":"Due today"));
-    row.append(btn("Revised",()=>{r.done=true;const k=day(new Date());d.log[k]=(d.log[k]||0)+1;store();draw()}),
+    row.append(btn("Revised",()=>{r.done=true;const k=day(new Date());d.log[k]=(d.log[k]||0)+1;store();draw();celebrate("Revision done!")}),
       btn("+1 day",()=>{r.dueDate=addDays(today,1);store();draw()}),
       btn("Delete",()=>{d.revs=d.revs.filter(q=>q!==r);store();draw()}));
     li.append(row);$("revDueList").append(li)});
@@ -170,7 +251,13 @@ function draw(){
   for(let n=6;n>=0;n--){const c=d.log[day(ago(n))]||0,li=el("li"),hd=el("div"),br=el("div"),fl=el("i");
     hd.className="wk-row";hd.append(el("span",ago(n).toLocaleDateString([],{weekday:"long"})),el("strong",c?"⭐".repeat(Math.min(c,5))+" "+c+" done":"none"));
     br.className="wk-bar";fl.style.width=(c*100/wkMax)+"%";br.append(fl);li.append(hd,br);$("week").append(li)}
-  let s=0,n=d.log[day(new Date())]?0:1;while(d.log[day(ago(n))]){s++;n++}$("streak").textContent="🔥 "+s+" day streak";
+  let s=0,n=d.log[day(new Date())]?0:1;while(d.log[day(ago(n))]){s++;n++}
+  const stEl=$("streak");stEl.className=s>0?"streak-on":"";stEl.innerHTML=flameSvg(s>0)+"<span>"+s+" day streak</span>";
+  const totalDone=Object.values(d.log).reduce((a,b)=>a+(+b||0),0),ns=nestStage(totalDone);
+  $("nestArt").innerHTML=nestSvg(ns.idx);
+  $("nestTitle").textContent=ns.name+" · "+totalDone+" completed";
+  $("nestSub").textContent=ns.next?(ns.next-totalDone)+" more to grow your nest":"Your StudyNest is in full bloom!";
+  $("nestBar").style.width=ns.pct+"%";
   const tBtn=document.querySelector('nav button[data-v="today"]');if(dueRevs.length)tBtn.setAttribute("data-badge",dueRevs.length);else tBtn.removeAttribute("data-badge");
   const tSet=new Set();[...(d.goal.topics||[]),...d.plans.map(p=>p.topic||p.what),...d.revs.map(r=>r.topic),...Object.keys(d.scores)].forEach(x=>{const v=(x||"").trim();if(v)tSet.add(v)});
   $("topicList").textContent="";[...tSet].sort().forEach(t=>{const o=el("option");o.value=t;$("topicList").append(o)});
