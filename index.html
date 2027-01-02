@@ -6,10 +6,27 @@
 :root{color-scheme:light;--bg:#f2f7ff;--card:#fff;--ink:#0f2442;--muted:#526782;--line:#dbeafe;--pri:#2563eb;--pri2:#1d4ed8;--mint:#0d9488;--sun:#f59e0b;--bad:#dc2626;--badBg:#fee2e2;--warn:#b45309;--warnBg:#fef3c7;--ok:#047857;--okBg:#d1fae5;--sh:0 8px 24px rgba(37,99,235,.07),0 1px 3px rgba(15,23,42,.04)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{min-height:100%}
-body{margin:0;min-height:100%;background:radial-gradient(circle at 92% 4%,#dbeafe 0,transparent 38%),radial-gradient(circle at 6% 8%,#fef3c7 0,transparent 32%),linear-gradient(180deg,#f0f7ff,#f8fbff 55%,#fffdf7);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom))}
-main{max-width:640px;margin:auto;padding:16px}
+body{margin:0;min-height:100%;background:#f3f8ff;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom));overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 22% 24%,#dbeafe 0,transparent 42%),radial-gradient(circle at 78% 18%,#fef3c7 0,transparent 40%),radial-gradient(circle at 74% 76%,#d1fae5 0,transparent 42%),radial-gradient(circle at 26% 80%,#ede9fe 0,transparent 42%);animation:drift 32s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{0%{transform:translate3d(-3%,-2%,0) scale(1)}50%{transform:translate3d(3%,2%,0) scale(1.06)}100%{transform:translate3d(-2%,3%,0) scale(1.02)}}
+main{max-width:640px;margin:auto;padding:16px;position:relative}
 .founder{margin:0 0 12px;padding:8px 14px;text-align:center;font-size:.8rem;letter-spacing:.04em;font-weight:800;color:#78350f;background:linear-gradient(90deg,#fde68a,#fcd34d,#fde68a);border:1px solid #f59e0b;border-radius:999px;box-shadow:0 3px 10px rgba(245,158,11,.18)}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 10px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 10px;position:relative}
+.hd-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.avatar{width:40px;height:40px;padding:0;border-radius:50%;overflow:hidden;border:2px solid #93c5fd;background:#eff6ff;color:#2563eb;display:grid;place-items:center;flex:0 0 40px;box-shadow:0 2px 8px rgba(37,99,235,.15)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar svg{width:22px;height:22px;display:block}
+.avatar-menu{position:absolute;right:0;top:46px;z-index:6;width:210px;padding:10px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(15,23,42,.14);display:grid;gap:6px}
+.avatar-menu button{width:100%;padding:8px 10px;font-size:.88rem;border-radius:10px;text-align:left}
+#rmPhoto{color:var(--bad);border-color:#fecaca;background:#fef2f2}
+#photoMsg{font-size:.78rem;color:var(--muted);line-height:1.35}
+#photoMsg:empty{display:none}
+#quoteBox{margin:0 0 14px;padding:12px 36px 12px 14px;border-radius:16px;background:rgba(255,255,255,.94);border:1px solid #bfdbfe;border-left:4px solid var(--pri);box-shadow:var(--sh);position:relative;animation:qIn .28s ease}
+@keyframes qIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#qLabel{display:block;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--pri);margin-bottom:3px}
+#qText{margin:0;font-size:.95rem;color:var(--ink);font-weight:600;line-height:1.45}
+#qAuthor{display:block;margin-top:4px;font-style:normal;font-size:.82rem;color:var(--muted);font-weight:600}
+#qClose{position:absolute;top:8px;right:8px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:#eff6ff;color:var(--muted);font-size:1rem;line-height:24px}
 h1{margin:0;font-size:1.75rem;letter-spacing:-.02em;color:var(--pri);line-height:1.1}
 h2{font-size:1.08rem;font-weight:750;margin:0 0 12px;color:#102a4e}
 #streak{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:#f1f5f9;border:1px solid #cbd5e1;color:#475569;font-weight:750;font-size:.88rem;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
@@ -22,7 +39,7 @@ nav button{border:0;background:transparent;color:var(--muted);padding:9px 3px;bo
 nav button:hover{background:#eff6ff;color:var(--pri)}
 nav .on{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.28)}
 nav button[data-badge]::after{content:attr(data-badge);position:absolute;top:2px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font-size:.7rem;line-height:18px;font-weight:800}
-section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+section{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
 #goalBanner{background:linear-gradient(135deg,#eff6ff,#ecfdf5);border-color:#93c5fd;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #goalBanner div{color:var(--mint);font-weight:700;font-size:.92rem}
 #revBanner{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fcd34d}
@@ -89,7 +106,7 @@ li small{display:block;color:var(--muted);margin-top:4px;font-size:.82rem}
 .res:focus-visible{outline:3px solid rgba(37,99,235,.22);outline-offset:1px}
 .res small{display:block;font-weight:500;font-size:.79rem;color:var(--muted)}
 .res b{color:var(--sc,var(--pri));font-size:1rem;flex:0 0 auto}
-@media(prefers-reduced-motion:reduce){.ring,#streak.streak-on .flame,#nestCard.nest-bump,#pop.show,.spark{animation:none!important}}
+@media(prefers-reduced-motion:reduce){body::before,.ring,#streak.streak-on .flame,#nestCard.nest-bump,#pop.show,.spark,#quoteBox{animation:none!important}body::before{transform:none!important}}
 #time{font-size:3.1rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
 textarea{width:100%;min-height:220px;resize:vertical}
 #ring{position:fixed;inset:0;background:radial-gradient(circle,#fef9c3,#fde68a 65%,#fcd34d);display:grid;place-content:center;gap:10px;text-align:center;padding:24px;z-index:2}
@@ -97,8 +114,10 @@ textarea{width:100%;min-height:220px;resize:vertical}
 @media(max-width:440px){.quiz-row{grid-template-columns:1fr 1fr}.quiz-row button{grid-column:span 2}}
 </style></head><body><main>
 <p class="founder">FOUNDER: MUDDADA RAMANJANEYULU</p>
-<header><h1>StudyNest</h1><div id="streak"></div></header>
+<header><h1>StudyNest</h1><div class="hd-right"><div id="streak"></div><button type="button" id="avatarBtn" class="avatar" aria-label="Profile photo" aria-expanded="false" title="Profile photo"></button></div>
+<div id="avatarMenu" class="avatar-menu" hidden><button type="button" id="pickPhoto">Choose photo</button><button type="button" id="rmPhoto" hidden>Remove photo</button><input type="file" id="photoInput" accept="image/*" hidden><small id="photoMsg" role="status"></small></div></header>
 <nav><button data-v="today">Today</button><button data-v="plan">Plan</button><button data-v="learn">Learn</button><button data-v="notes">Notes</button><button data-v="progress">Progress</button></nav>
+<blockquote id="quoteBox" role="status" aria-live="polite" hidden><span id="qLabel"></span><p id="qText"></p><cite id="qAuthor"></cite><button type="button" id="qClose" aria-label="Close quote">×</button></blockquote>
 <div id="today"><section id="nestCard"><div class="nest-art" id="nestArt" aria-hidden="true"></div><div class="nest-info"><strong id="nestTitle">Your nest</strong><small id="nestSub"></small><div class="bar"><i id="nestBar" class="ok" style="width:0%"></i></div></div></section><section id="goalBanner" hidden></section><section id="revBanner" hidden><h2>🔁 Revisions due</h2><ul id="revDueList"></ul></section><section id="weakBanner" hidden></section><section><h2>⏰ Quick alarm</h2><form id="quick">
 <label>Ring at<input class="full" type="time" id="qtime" required></label>
 <label>To study<input class="full" id="qwhat" placeholder="Example: Maths unit 2" required></label>
@@ -211,7 +230,7 @@ function scheduleRevs(topic,base){const t=(topic||"").trim();if(!t)return;
   if(d.revs.some(r=>r.topic.toLowerCase()===t.toLowerCase()&&r.baseDate===base&&r.step===1))return;
   const uid=Date.now();REV_STEPS.forEach((step,i)=>d.revs.push({id:uid+"-"+step+"-"+i,topic:t,baseDate:base,step,dueDate:addDays(base,step),done:false}))}
 function done(p){const k=day(new Date());d.log[k]=(d.log[k]||0)+1;scheduleRevs(p.topic||p.what,k);
-  if(p.weekly){const x=new Date(p.at);x.setDate(x.getDate()+7);p.at=day(x)+p.at.slice(10);p.snooze=0}else p.done=true;store();draw();celebrate("Session done!")}
+  if(p.weekly){const x=new Date(p.at);x.setDate(x.getDate()+7);p.at=day(x)+p.at.slice(10);p.snooze=0}else p.done=true;store();draw();celebrate("Session done!");showQuote("Task completed")}
 function draw(){
   const today=day(new Date()),g=d.goal;
   if(g.name||g.examDate){const left=g.examDate?diffDays(today,g.examDate):null,rem=d.plans.filter(p=>p.source==="goal"&&!p.done).length;
@@ -232,7 +251,7 @@ function draw(){
   $("revBanner").hidden=!dueRevs.length;$("revDueList").textContent="";
   dueRevs.forEach(r=>{const li=el("li"),row=el("div"),late=r.dueDate<today;
     li.append(el("strong",r.topic),el("br"),(r.step?"Day "+r.step+" revision":"Focus revision")+" · "+(late?"Overdue ("+dayLabel(r.dueDate)+")":"Due today"));
-    row.append(btn("Revised",()=>{r.done=true;const k=day(new Date());d.log[k]=(d.log[k]||0)+1;store();draw();celebrate("Revision done!")}),
+    row.append(btn("Revised",()=>{r.done=true;const k=day(new Date());d.log[k]=(d.log[k]||0)+1;store();draw();celebrate("Revision done!");showQuote("Task completed")}),
       btn("+1 day",()=>{r.dueDate=addDays(today,1);store();draw()}),
       btn("Delete",()=>{d.revs=d.revs.filter(q=>q!==r);store();draw()}));
     li.append(row);$("revDueList").append(li)});
@@ -291,7 +310,7 @@ $("sound").onclick=()=>{unlock();beep();window.Notification?.requestPermission()
 document.addEventListener("pointerdown",unlock,{once:true});
 $("quick").onsubmit=e=>{e.preventDefault();unlock();window.Notification?.requestPermission();const what=$("qwhat").value.trim();if(!what)return;const x=new Date(),[h,m]=$("qtime").value.split(":");x.setHours(+h,+m,0,0);if(x<=new Date())x.setDate(x.getDate()+1);
   d.plans.push({id:Date.now(),what,at:day(x)+"T"+$("qtime").value});store();e.target.reset();draw();$("qsaid").textContent="Alarm set for "+x.toLocaleString([],{weekday:"long",hour:"numeric",minute:"2-digit"})+". Keep the app open."};
-$("start").onclick=()=>{unlock();if(end){end=0;$("time").textContent="25:00";$("start").textContent="Start 25 minutes"}else{end=Date.now()+1500000;$("start").textContent="Stop timer"}};
+$("start").onclick=()=>{unlock();if(end){end=0;$("time").textContent="25:00";$("start").textContent="Start 25 minutes"}else{end=Date.now()+1500000;$("start").textContent="Stop timer";showQuote("Session started")}};
 setInterval(()=>{const now=Date.now();
   if(end){const s=Math.max(0,Math.ceil((end-now)/1000));$("time").textContent=(s/60|0)+":"+String(s%60).padStart(2,"0");
     if(!s){end=0;$("start").textContent="Start 25 minutes";ring("Well done. Take a short break.")}}
@@ -314,6 +333,60 @@ $("goalForm").onsubmit=e=>{e.preventDefault();unlock();const examDate=$("gdate")
   store();draw();$("ginfo").textContent="Planned "+topics.length+" topic"+(topics.length===1?"":"s")+" across "+Math.min(span,topics.length)+" day"+(Math.min(span,topics.length)===1?"":"s")+"."};
 $("add").onsubmit=e=>{e.preventDefault();unlock();const what=$("what").value.trim();if(!what)return;d.plans.push({id:Date.now(),what,at:$("at").value,weekly:$("weekly").checked});store();e.target.reset();draw();view("today")};
 $("note").value=d.note;$("note").oninput=()=>{d.note=$("note").value;store()};
+const QUOTES=[
+  ["Lost time is never found again.","Benjamin Franklin"],
+  ["Diligence is the mother of good luck.","Benjamin Franklin"],
+  ["Little strokes fell great oaks.","Benjamin Franklin"],
+  ["No longer talk at all about the kind of man that a good man ought to be, but be such.","Marcus Aurelius"],
+  ["Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.","Marcus Aurelius"],
+  ["Nothing can bring you peace but yourself.","Ralph Waldo Emerson"],
+  ["Reading maketh a full man; conference a ready man; and writing an exact man.","Francis Bacon"],
+  ["Studies serve for delight, for ornament, and for ability.","Francis Bacon"]
+];
+let lastQ=-1;
+function showQuote(label){
+  let i=Math.floor(Math.random()*QUOTES.length);if(i===lastQ)i=(i+1)%QUOTES.length;lastQ=i;
+  const[t,a]=QUOTES[i];$("qLabel").textContent=label;$("qText").textContent="\u201C"+t+"\u201D";$("qAuthor").textContent="\u2014 "+a;
+  const qb=$("quoteBox");qb.hidden=false;qb.style.animation="none";void qb.offsetWidth;qb.style.animation="";
+}
+$("qClose").onclick=()=>{$("quoteBox").hidden=true};
+const AV_KEY="nest_avatar",AV_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5" fill="currentColor"/></svg>';
+function loadAvatar(){try{const v=localStorage.getItem(AV_KEY);return v&&v.startsWith("data:image/")?v:""}catch(e){return""}}
+function drawAvatar(src){
+  const b=$("avatarBtn");b.textContent="";
+  if(src){const im=document.createElement("img");im.src=src;im.alt="Your photo";b.append(im);$("pickPhoto").textContent="Change photo";$("rmPhoto").hidden=false}
+  else{b.innerHTML=AV_ICON;$("pickPhoto").textContent="Choose photo";$("rmPhoto").hidden=true}
+}
+function closeAv(){$("avatarMenu").hidden=true;$("avatarBtn").setAttribute("aria-expanded","false")}
+$("avatarBtn").onclick=e=>{e.stopPropagation();const open=$("avatarMenu").hidden;$("avatarMenu").hidden=!open;$("avatarBtn").setAttribute("aria-expanded",String(open));$("photoMsg").textContent=""};
+$("avatarMenu").onclick=e=>e.stopPropagation();
+document.addEventListener("click",closeAv);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAv()});
+$("pickPhoto").onclick=()=>{$("photoMsg").textContent="";$("photoInput").click()};
+$("photoInput").onchange=e=>{
+  const file=e.target.files&&e.target.files[0];e.target.value="";if(!file)return;
+  if(!file.type||!file.type.startsWith("image/")){$("photoMsg").textContent="Please pick an image file.";return}
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    URL.revokeObjectURL(url);
+    try{
+      const sz=128,c=document.createElement("canvas");c.width=sz;c.height=sz;
+      const ctx=c.getContext("2d");if(!ctx)throw new Error("no canvas");
+      const m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;
+      ctx.drawImage(img,sx,sy,m,m,0,0,sz,sz);
+      let data=c.toDataURL("image/jpeg",.82);
+      try{localStorage.setItem(AV_KEY,data)}catch(err){
+        data=c.toDataURL("image/jpeg",.55);
+        localStorage.setItem(AV_KEY,data);
+      }
+      drawAvatar(data);$("photoMsg").textContent="Saved on this device.";
+    }catch(err){$("photoMsg").textContent="Could not save photo on this device."}
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);$("photoMsg").textContent="Could not read that image."};
+  img.src=url;
+};
+$("rmPhoto").onclick=()=>{try{localStorage.removeItem(AV_KEY);drawAvatar("");$("photoMsg").textContent="Photo removed."}catch(e){$("photoMsg").textContent="Could not remove photo."}};
+drawAvatar(loadAvatar());
 view("today");draw();
 navigator.serviceWorker?.register("sw.js").catch(()=>{});
 </script></body></html>
