@@ -18,6 +18,21 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .avatar svg{width:22px;height:22px;display:block}
 .avatar-menu{position:absolute;right:0;top:46px;z-index:6;width:210px;padding:10px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(15,23,42,.14);display:grid;gap:6px}
 .avatar-menu button{width:100%;padding:8px 10px;font-size:.88rem;border-radius:10px;text-align:left}
+.layout-lbl{font-size:.75rem;font-weight:750;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.03em}
+.layout-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.layout-opts button{text-align:center;padding:6px 4px;font-size:.78rem;border-radius:8px}
+.layout-opts button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+#photoHero{margin:0 0 14px}
+.hero-banner{width:100%;height:175px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#eff6ff}
+.hero-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-circle{display:grid;place-items:center;padding:10px 0 4px}
+.hero-circle img{width:156px;height:156px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px #93c5fd,0 10px 26px rgba(37,99,235,.18);display:block}
+.hero-card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:rgba(255,255,255,.94);border:1px solid var(--line);box-shadow:var(--sh)}
+.hero-card img{width:104px;height:104px;flex:0 0 104px;border-radius:16px;object-fit:cover;display:block}
+.hero-card div{min-width:0;flex:1}
+.hero-card p{margin:0;font-size:.94rem;font-weight:600;color:var(--ink);line-height:1.42}
+.hero-card cite{display:block;margin-top:5px;font-style:normal;font-size:.81rem;font-weight:600;color:var(--muted)}
+@media(max-width:400px){.hero-card{flex-direction:column;text-align:center}.hero-card img{width:116px;height:116px}}
 #rmPhoto{color:var(--bad);border-color:#fecaca;background:#fef2f2}
 #photoMsg{font-size:.78rem;color:var(--muted);line-height:1.35}
 #photoMsg:empty{display:none}
@@ -77,8 +92,9 @@ li small{display:block;color:var(--muted);margin-top:4px;font-size:.82rem}
 .wk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:0!important;font-size:.93rem}
 .wk-bar{height:7px;border-radius:999px;background:#e6effc;overflow:hidden;margin-top:5px!important;display:block!important}
 .wk-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3b82f6,#14b8a6)}
-#qsaid,#ginfo,#scoreMsg{margin:8px 0 0;color:var(--ok);font-size:.9rem;font-weight:600}
-#qsaid:empty,#ginfo:empty,#scoreMsg:empty{display:none}
+.bak-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#qsaid,#ginfo,#scoreMsg,#backupMsg{margin:8px 0 0;color:var(--ok);font-size:.9rem;font-weight:600}
+#qsaid:empty,#ginfo:empty,#scoreMsg:empty,#backupMsg:empty{display:none}
 .scene{height:190px;display:grid;place-items:center;perspective:620px;position:relative}
 .ball{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fef9c3,#fbbf24 52%,#f97316);box-shadow:0 0 38px rgba(251,191,36,.52)}
 .ring{position:absolute;width:206px;height:206px;border:7px solid #60a5fa;border-radius:50%;transform:rotateX(72deg);animation:spin 8s linear infinite;border-top-color:#14b8a6;border-right-color:#a78bfa}
@@ -109,21 +125,36 @@ li small{display:block;color:var(--muted);margin-top:4px;font-size:.82rem}
 @media(prefers-reduced-motion:reduce){body::before,.ring,#streak.streak-on .flame,#nestCard.nest-bump,#pop.show,.spark,#quoteBox{animation:none!important}body::before{transform:none!important}}
 #time{font-size:3.1rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
 textarea{width:100%;min-height:220px;resize:vertical}
-#ring{position:fixed;inset:0;background:radial-gradient(circle,#fef9c3,#fde68a 65%,#fcd34d);display:grid;place-content:center;gap:10px;text-align:center;padding:24px;z-index:2}
-#ring h2{font-size:1.5rem;color:#78350f}
+#ring{position:fixed;inset:0;background:radial-gradient(circle at top,#fef08a,#fed7aa 55%,#fca5a5);display:grid;place-content:center;gap:14px;text-align:center;padding:28px 20px;z-index:20}
+#ring h2{font-size:1.75rem;color:#7c2d12;margin:0 0 6px;line-height:1.25;max-width:460px}
+#ring .ring-btns{display:grid;gap:14px;width:min(92vw,420px);margin:auto}
+#ok{min-height:86px;font-size:1.55rem;font-weight:900;letter-spacing:.04em;border-radius:22px;background:linear-gradient(135deg,#dc2626,#ef4444);border:0;color:#fff;box-shadow:0 12px 28px rgba(220,38,38,.36)}
+#snooze{min-height:60px;font-size:1.1rem;font-weight:750;border-radius:18px;background:#fff;border:2px solid #fb923c;color:#9a3412;box-shadow:0 6px 16px rgba(15,23,42,.1)}
+.song-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.song-row .span2{grid-column:span 2}
+#songName{margin:0 0 6px;font-size:.9rem;font-weight:650;color:var(--ink)}
+#songMsg{margin:8px 0 0;color:var(--ok);font-size:.88rem;font-weight:600}
+#songMsg:empty{display:none}
+#focusMode{position:fixed;inset:0;z-index:15;display:grid;place-content:center;justify-items:center;gap:22px;padding:32px 24px;text-align:center;background:radial-gradient(circle at top,#dbeafe,transparent 48%),linear-gradient(180deg,#f8fbff,#ecfdf5)}
+#focusTopic{margin:0;font-size:clamp(1.3rem,4vw,1.9rem);font-weight:800;color:var(--ink);max-width:480px;overflow-wrap:anywhere}
+#focusTime{font-size:clamp(4rem,16vw,6.2rem);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--pri);line-height:1}
+#focusExit{min-width:160px;padding:12px 28px;border-radius:999px;font-size:1.05rem;font-weight:750;background:#fff;border:2px solid #cbd5e1;color:var(--ink);box-shadow:var(--sh)}
 @media(max-width:440px){.quiz-row{grid-template-columns:1fr 1fr}.quiz-row button{grid-column:span 2}}
 </style></head><body><main>
 <p class="founder">FOUNDER: MUDDADA RAMANJANEYULU</p>
 <header><h1>StudyNest</h1><div class="hd-right"><div id="streak"></div><button type="button" id="avatarBtn" class="avatar" aria-label="Profile photo" aria-expanded="false" title="Profile photo"></button></div>
-<div id="avatarMenu" class="avatar-menu" hidden><button type="button" id="pickPhoto">Choose photo</button><button type="button" id="rmPhoto" hidden>Remove photo</button><input type="file" id="photoInput" accept="image/*" hidden><small id="photoMsg" role="status"></small></div></header>
+<div id="avatarMenu" class="avatar-menu" hidden><button type="button" id="pickPhoto">Choose photo</button><button type="button" id="rmPhoto" hidden>Remove photo</button><span class="layout-lbl">Photo layout</span><div class="layout-opts"><button type="button" data-lay="banner">Banner</button><button type="button" data-lay="circle">Circle</button><button type="button" data-lay="card">Card</button></div><input type="file" id="photoInput" accept="image/*" hidden><small id="photoMsg" role="status"></small></div></header>
 <nav><button data-v="today">Today</button><button data-v="plan">Plan</button><button data-v="learn">Learn</button><button data-v="notes">Notes</button><button data-v="progress">Progress</button></nav>
+<div id="photoHero" hidden></div>
 <blockquote id="quoteBox" role="status" aria-live="polite" hidden><span id="qLabel"></span><p id="qText"></p><cite id="qAuthor"></cite><button type="button" id="qClose" aria-label="Close quote">×</button></blockquote>
 <div id="today"><section id="nestCard"><div class="nest-art" id="nestArt" aria-hidden="true"></div><div class="nest-info"><strong id="nestTitle">Your nest</strong><small id="nestSub"></small><div class="bar"><i id="nestBar" class="ok" style="width:0%"></i></div></div></section><section id="goalBanner" hidden></section><section id="revBanner" hidden><h2>🔁 Revisions due</h2><ul id="revDueList"></ul></section><section id="weakBanner" hidden></section><section><h2>⏰ Quick alarm</h2><form id="quick">
 <label>Ring at<input class="full" type="time" id="qtime" required></label>
 <label>To study<input class="full" id="qwhat" placeholder="Example: Maths unit 2" required></label>
-<button class="go full">Set alarm</button></form><p id="qsaid" role="status"></p></section><section><h2>Today's plan</h2><ul id="todayList"></ul><button class="full" id="sound">Test alarm sound</button></section>
+<button class="go full">Set alarm</button></form><p id="qsaid" role="status"></p></section><section><h2>Today's plan</h2><ul id="todayList"></ul></section>
+<section id="alarmCfg"><h2>Alarm sound</h2><p id="songName">Using: Default beep</p><div class="song-row"><button type="button" class="go span2" id="pickSong">Pick song from phone</button><button type="button" id="sound">Test sound</button><button type="button" id="useDefault">Use default</button></div><input type="file" id="songInput" accept="audio/*" hidden><p id="songMsg" role="status"></p></section>
 <section><h2>Focus timer</h2><div class="scene"><div class="ball"></div><div class="ring"></div></div><div id="time">25:00</div>
-<button class="go full" id="start">Start 25 minutes</button></section></div>
+<label>Current topic<input class="full" id="ftopic" list="topicList" placeholder="Auto-picks today's next topic"></label>
+<button class="go full" id="start">Start 25 minutes</button><button type="button" class="full" id="focusBtn">Focus mode</button></section></div>
 <div id="plan"><section><h2>Goal &amp; day-wise plan</h2><form id="goalForm">
 <label>Goal or exam<input class="full" id="gname" placeholder="Example: Maths Final"></label>
 <label>Exam date<input class="full" type="date" id="gdate" required></label>
@@ -165,14 +196,15 @@ textarea{width:100%;min-height:220px;resize:vertical}
 <p class="lbl">Self-rating (1 = weak, 5 = strong)</p>
 <div class="rate-row"><button type="button" class="rate-btn" data-r="1">1</button><button type="button" class="rate-btn" data-r="2">2</button><button type="button" class="rate-btn" data-r="3">3</button><button type="button" class="rate-btn" data-r="4">4</button><button type="button" class="rate-btn" data-r="5">5</button></div>
 <form id="quizForm" class="quiz-row"><label>Quiz correct<input type="number" id="scorrect" min="0" inputmode="numeric" required></label><label>Out of<input type="number" id="stotal" min="1" inputmode="numeric" required></label><button class="go">Save quiz</button></form>
-<p id="scoreMsg" role="status"></p></div><ul id="weakList"></ul></section><section><h2>Your last 7 days</h2><ul id="week"></ul></section></div>
+<p id="scoreMsg" role="status"></p></div><ul id="weakList"></ul></section><section><h2>Your last 7 days</h2><ul id="week"></ul></section><section><h2>Backup &amp; restore</h2><p class="lbl" style="margin-top:0">Save plans, goal, revisions, scores, notes, streak, settings and photo to one file on this device.</p><div class="bak-row"><button type="button" class="go" id="exportBtn">Export backup</button><button type="button" id="importBtn">Restore backup</button><input type="file" id="importInput" accept=".json,application/json" hidden></div><p id="backupMsg" role="status"></p></section></div>
 </main>
-<div id="ring" hidden><h2 id="msg"></h2><button class="go full" id="ok">Stop alarm</button><button class="full" id="snooze">Remind me in 5 minutes</button></div>
+<div id="ring" hidden><h2 id="msg"></h2><div class="ring-btns"><button type="button" id="ok">STOP</button><button type="button" id="snooze">Snooze 5 minutes</button></div></div>
+<div id="focusMode" role="dialog" aria-modal="true" aria-label="Focus mode" hidden><h2 id="focusTopic"></h2><div id="focusTime">25:00</div><button type="button" id="focusExit">Exit</button></div>
 <div id="pop" role="status" aria-live="polite" hidden></div>
 <script>
 const $=id=>document.getElementById(id);
-let d={plans:[],note:"",log:{},goal:{name:"",examDate:"",time:"18:00",topics:[]},revs:[],scores:{}};
-try{const s=JSON.parse(localStorage.nest||"{}");if(s&&typeof s==="object"){Object.assign(d,s);if(!Array.isArray(d.plans))d.plans=[];if(!d.log||typeof d.log!=="object")d.log={};if(!d.goal||typeof d.goal!=="object")d.goal={name:"",examDate:"",time:"18:00",topics:[]};if(!Array.isArray(d.goal.topics))d.goal.topics=[];if(!Array.isArray(d.revs))d.revs=[];if(!d.scores||typeof d.scores!=="object")d.scores={}}}catch(e){}
+let d={plans:[],note:"",log:{},goal:{name:"",examDate:"",time:"18:00",topics:[]},revs:[],scores:{},settings:{photoLayout:"card"}};
+try{const s=JSON.parse(localStorage.nest||"{}");if(s&&typeof s==="object"){Object.assign(d,s);if(!Array.isArray(d.plans))d.plans=[];if(!d.log||typeof d.log!=="object")d.log={};if(!d.goal||typeof d.goal!=="object")d.goal={name:"",examDate:"",time:"18:00",topics:[]};if(!Array.isArray(d.goal.topics))d.goal.topics=[];if(!Array.isArray(d.revs))d.revs=[];if(!d.scores||typeof d.scores!=="object")d.scores={};if(!d.settings||typeof d.settings!=="object")d.settings={photoLayout:"card"}}}catch(e){}
 const REV_STEPS=[1,3,7,21];
 const store=()=>{try{localStorage.nest=JSON.stringify(d)}catch(e){alert("Could not save on this device.")}};
 const day=x=>new Date(x).toLocaleDateString("en-CA"),ago=n=>{const x=new Date();x.setDate(x.getDate()-n);return x};
@@ -270,7 +302,7 @@ function draw(){
   for(let n=6;n>=0;n--){const c=d.log[day(ago(n))]||0,li=el("li"),hd=el("div"),br=el("div"),fl=el("i");
     hd.className="wk-row";hd.append(el("span",ago(n).toLocaleDateString([],{weekday:"long"})),el("strong",c?"⭐".repeat(Math.min(c,5))+" "+c+" done":"none"));
     br.className="wk-bar";fl.style.width=(c*100/wkMax)+"%";br.append(fl);li.append(hd,br);$("week").append(li)}
-  let s=0,n=d.log[day(new Date())]?0:1;while(d.log[day(ago(n))]){s++;n++}
+  const s=currentStreak();
   const stEl=$("streak");stEl.className=s>0?"streak-on":"";stEl.innerHTML=flameSvg(s>0)+"<span>"+s+" day streak</span>";
   const totalDone=Object.values(d.log).reduce((a,b)=>a+(+b||0),0),ns=nestStage(totalDone);
   $("nestArt").innerHTML=nestSvg(ns.idx);
@@ -297,23 +329,94 @@ function draw(){
     li.append(head,bar,meta,row);$("weakList").append(li)});
   if(!sItems.length)$("weakList").append(el("li","Rate a topic or save a quiz score above to spot weak areas."));
 }
-let audio,beeper,current,end=0;
-function unlock(){audio=audio||new AudioContext();audio.resume()}
-function beep(){if(!audio)return;const o=audio.createOscillator();o.frequency.value=880;o.connect(audio.destination);o.start();o.stop(audio.currentTime+.4)}
-function ring(text,p){current=p;$("msg").textContent=text;$("ring").hidden=false;clearInterval(beeper);let i=0;
-  beeper=setInterval(()=>{beep();navigator.vibrate?.(400);if(i++%8===0&&window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(text))},800);
-  if(window.Notification?.permission==="granted")navigator.serviceWorker?.ready.then(r=>r.showNotification(text))}
-function quiet(){clearInterval(beeper);window.speechSynthesis?.cancel();$("ring").hidden=true}
+let audio,beeper,current,end=0,activeOsc=null,alarmAudio=null,alarmUrl="",ringGen=0,testing=false;
+const DB_NAME="StudyNestAudio",DB_STORE="songs",DB_KEY="alarm";
+function idbOpen(){return new Promise((res,rej)=>{if(!window.indexedDB){rej(new Error("no idb"));return}const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(DB_STORE))req.result.createObjectStore(DB_STORE)};req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error||new Error("idb err"))})}
+async function saveSong(file){const db=await idbOpen();return new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put({blob:file,name:file.name||"Custom song",type:file.type||"audio/*",savedAt:Date.now()},DB_KEY);tx.oncomplete=()=>{db.close();res()};tx.onerror=()=>{db.close();rej(tx.error||new Error("save err"))}})}
+async function loadSong(){const db=await idbOpen();return new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,"readonly");const req=tx.objectStore(DB_STORE).get(DB_KEY);req.onsuccess=()=>{db.close();res(req.result||null)};req.onerror=()=>{db.close();rej(req.error||new Error("read err"))}})}
+async function clearSong(){const db=await idbOpen();return new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).delete(DB_KEY);tx.oncomplete=()=>{db.close();res()};tx.onerror=()=>{db.close();rej(tx.error||new Error("del err"))}})}
+async function refreshSongUI(){try{const rec=await loadSong();$("songName").textContent=rec&&rec.blob?"Using: "+rec.name:"Using: Default beep";$("useDefault").disabled=!(rec&&rec.blob)}catch(e){$("songName").textContent="Using: Default beep";$("useDefault").disabled=true}}
+function unlock(){try{audio=audio||new AudioContext();audio.resume()}catch(e){}}
+function stopAllSound(){
+  ringGen++;
+  clearInterval(beeper);beeper=0;
+  if(activeOsc){try{activeOsc.stop();activeOsc.disconnect()}catch(e){}activeOsc=null}
+  if(alarmAudio){try{alarmAudio.pause();alarmAudio.currentTime=0;alarmAudio.removeAttribute("src");alarmAudio.load()}catch(e){}alarmAudio=null}
+  if(alarmUrl){try{URL.revokeObjectURL(alarmUrl)}catch(e){}alarmUrl=""}
+  try{window.speechSynthesis?.cancel()}catch(e){}
+  try{navigator.vibrate?.(0)}catch(e){}
+  if(testing){testing=false;$("sound").textContent="Test sound"}
+}
+function beep(){if(!audio)return;try{if(activeOsc){try{activeOsc.stop();activeOsc.disconnect()}catch(e){}}const o=audio.createOscillator();o.frequency.value=880;o.connect(audio.destination);activeOsc=o;o.onended=()=>{if(activeOsc===o)activeOsc=null};o.start();o.stop(audio.currentTime+.4)}catch(e){}}
+function startBeep(text,gen){
+  if(gen!==ringGen)return;
+  let i=0;beep();try{navigator.vibrate?.(400)}catch(e){}
+  beeper=setInterval(()=>{if(gen!==ringGen){clearInterval(beeper);return}beep();try{navigator.vibrate?.(400)}catch(e){}if(i++%8===0&&window.speechSynthesis&&text)speechSynthesis.speak(new SpeechSynthesisUtterance(text))},800);
+}
+async function playCustom(loop,gen,onFail){
+  try{
+    const rec=await loadSong();if(gen!==ringGen)return false;
+    if(!rec||!rec.blob)return false;
+    const url=URL.createObjectURL(rec.blob),a=new Audio();
+    alarmUrl=url;alarmAudio=a;a.loop=!!loop;a.src=url;
+    a.onerror=()=>{if(gen===ringGen){stopAllSound();onFail()}};
+    if(!loop)a.onended=()=>{if(gen===ringGen)stopAllSound()};
+    await a.play();
+    if(gen!==ringGen){stopAllSound();return true}
+    return true;
+  }catch(e){if(gen===ringGen){stopAllSound();onFail()}return true}
+}
+function ring(text,p){
+  stopAllSound();
+  const gen=ringGen;
+  current=p;$("msg").textContent=text;$("ring").hidden=false;
+  unlock();
+  playCustom(true,gen,()=>startBeep(text,gen)).then(ok=>{if(!ok&&gen===ringGen)startBeep(text,gen)});
+  if(window.Notification?.permission==="granted")navigator.serviceWorker?.ready.then(r=>r.showNotification(text)).catch(()=>{});
+}
+function quiet(){stopAllSound();$("ring").hidden=true}
 $("ok").onclick=quiet;
 $("snooze").onclick=()=>{if(current){current.snooze=Date.now()+300000;current.rang="";store()}else end=Date.now()+300000;quiet()};
-$("sound").onclick=()=>{unlock();beep();window.Notification?.requestPermission();};
+$("pickSong").onclick=()=>{$("songMsg").textContent="";$("songInput").click()};
+$("songInput").onchange=async e=>{
+  const file=e.target.files&&e.target.files[0];e.target.value="";if(!file)return;
+  if(!file.type||!file.type.startsWith("audio/")){$("songMsg").textContent="Please pick an audio file.";return}
+  if(file.size>20*1024*1024){$("songMsg").textContent="Audio file is too large (max 20 MB).";return}
+  try{await saveSong(file);await refreshSongUI();$("songMsg").textContent="Song saved on this device."}catch(err){$("songMsg").textContent="Could not save song on this device. Using default sound."}
+};
+$("useDefault").onclick=async()=>{stopAllSound();try{await clearSong();await refreshSongUI();$("songMsg").textContent="Switched back to default beep."}catch(e){$("songMsg").textContent="Could not clear saved song."}};
+$("sound").onclick=async()=>{
+  if(testing){stopAllSound();return}
+  stopAllSound();unlock();window.Notification?.requestPermission?.();
+  const gen=ringGen;testing=true;$("sound").textContent="Stop test";$("songMsg").textContent="";
+  const fallback=()=>{if(gen!==ringGen)return;beep();$("songMsg").textContent="Song failed, using default beep.";setTimeout(()=>{if(gen===ringGen)stopAllSound()},700)};
+  const ok=await playCustom(false,gen,fallback);
+  if(!ok&&gen===ringGen){beep();setTimeout(()=>{if(gen===ringGen)stopAllSound()},600)}
+};
+refreshSongUI();
 document.addEventListener("pointerdown",unlock,{once:true});
 $("quick").onsubmit=e=>{e.preventDefault();unlock();window.Notification?.requestPermission();const what=$("qwhat").value.trim();if(!what)return;const x=new Date(),[h,m]=$("qtime").value.split(":");x.setHours(+h,+m,0,0);if(x<=new Date())x.setDate(x.getDate()+1);
   d.plans.push({id:Date.now(),what,at:day(x)+"T"+$("qtime").value});store();e.target.reset();draw();$("qsaid").textContent="Alarm set for "+x.toLocaleString([],{weekday:"long",hour:"numeric",minute:"2-digit"})+". Keep the app open."};
-$("start").onclick=()=>{unlock();if(end){end=0;$("time").textContent="25:00";$("start").textContent="Start 25 minutes"}else{end=Date.now()+1500000;$("start").textContent="Stop timer";showQuote("Session started")}};
+function currentFocusTopic(){
+  const typed=$("ftopic").value.trim();if(typed)return typed;
+  const today=day(new Date()),next=d.plans.filter(p=>!p.done&&day(p.at)<=today).sort((a,b)=>a.at.localeCompare(b.at))[0];
+  if(next)return next.topic||next.what;
+  return(d.goal&&d.goal.name)||"Focus session";
+}
+function enterFocus(){
+  unlock();
+  if(!end){end=Date.now()+1500000;$("start").textContent="Stop timer";showQuote("Session started")}
+  $("focusTopic").textContent=currentFocusTopic();
+  $("focusTime").textContent=$("time").textContent;
+  $("focusMode").hidden=false;
+}
+function exitFocus(){$("focusMode").hidden=true}
+$("focusBtn").onclick=enterFocus;
+$("focusExit").onclick=exitFocus;
+$("start").onclick=()=>{unlock();if(end){end=0;$("time").textContent="25:00";$("focusTime").textContent="25:00";$("start").textContent="Start 25 minutes"}else{end=Date.now()+1500000;$("start").textContent="Stop timer";showQuote("Session started")}};
 setInterval(()=>{const now=Date.now();
-  if(end){const s=Math.max(0,Math.ceil((end-now)/1000));$("time").textContent=(s/60|0)+":"+String(s%60).padStart(2,"0");
-    if(!s){end=0;$("start").textContent="Start 25 minutes";ring("Well done. Take a short break.")}}
+  if(end){const s=Math.max(0,Math.ceil((end-now)/1000)),txt=(s/60|0)+":"+String(s%60).padStart(2,"0");$("time").textContent=txt;$("focusTime").textContent=txt;
+    if(!s){end=0;$("start").textContent="Start 25 minutes";exitFocus();ring("Well done. Take a short break.")}}
   if(!$("ring").hidden)return;
   const p=d.plans.find(p=>!p.done&&p.rang!==p.at&&now>=(p.snooze||+new Date(p.at))&&now-(p.snooze||+new Date(p.at))<3600000);
   if(p){p.rang=p.at;p.snooze=0;store();ring("Your time is now to prepare "+p.what,p)}},500);
@@ -352,16 +455,36 @@ function showQuote(label){
 $("qClose").onclick=()=>{$("quoteBox").hidden=true};
 const AV_KEY="nest_avatar",AV_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5" fill="currentColor"/></svg>';
 function loadAvatar(){try{const v=localStorage.getItem(AV_KEY);return v&&v.startsWith("data:image/")?v:""}catch(e){return""}}
+function validLayout(v){return["banner","circle","card"].includes(v)?v:"card"}
+function renderPhotoHero(src){
+  const lay=validLayout(d.settings&&d.settings.photoLayout);
+  if(!d.settings||typeof d.settings!=="object")d.settings={photoLayout:lay};
+  document.querySelectorAll(".layout-opts button").forEach(b=>b.className=b.dataset.lay===lay?"on":"");
+  const h=$("photoHero");h.textContent="";
+  if(!src){h.hidden=true;return}
+  h.hidden=false;
+  if(lay==="banner"){const w=el("div");w.className="hero-banner";const im=document.createElement("img");im.src=src;im.alt="Study banner photo";w.append(im);h.append(w)}
+  else if(lay==="circle"){const w=el("div");w.className="hero-circle";const im=document.createElement("img");im.src=src;im.alt="Profile photo";w.append(im);h.append(w)}
+  else{const w=el("div");w.className="hero-card";const im=document.createElement("img");im.src=src;im.alt="Profile photo";
+    const qi=lastQ>=0?lastQ:(new Date().getDate()%QUOTES.length);const[t,a]=QUOTES[qi];
+    const tx=el("div"),p=el("p","\u201C"+t+"\u201D"),c=el("cite","\u2014 "+a);tx.append(p,c);w.append(im,tx);h.append(w)}
+}
 function drawAvatar(src){
   const b=$("avatarBtn");b.textContent="";
   if(src){const im=document.createElement("img");im.src=src;im.alt="Your photo";b.append(im);$("pickPhoto").textContent="Change photo";$("rmPhoto").hidden=false}
   else{b.innerHTML=AV_ICON;$("pickPhoto").textContent="Choose photo";$("rmPhoto").hidden=true}
+  renderPhotoHero(src);
 }
+document.querySelectorAll(".layout-opts button").forEach(b=>b.onclick=()=>{
+  d.settings=Object.assign({},d.settings,{photoLayout:b.dataset.lay});
+  store();renderPhotoHero(loadAvatar());
+  $("photoMsg").textContent="Layout saved.";
+});
 function closeAv(){$("avatarMenu").hidden=true;$("avatarBtn").setAttribute("aria-expanded","false")}
 $("avatarBtn").onclick=e=>{e.stopPropagation();const open=$("avatarMenu").hidden;$("avatarMenu").hidden=!open;$("avatarBtn").setAttribute("aria-expanded",String(open));$("photoMsg").textContent=""};
 $("avatarMenu").onclick=e=>e.stopPropagation();
 document.addEventListener("click",closeAv);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAv()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAv();exitFocus()}});
 $("pickPhoto").onclick=()=>{$("photoMsg").textContent="";$("photoInput").click()};
 $("photoInput").onchange=e=>{
   const file=e.target.files&&e.target.files[0];e.target.value="";if(!file)return;
@@ -370,12 +493,13 @@ $("photoInput").onchange=e=>{
   img.onload=()=>{
     URL.revokeObjectURL(url);
     try{
-      const sz=128,c=document.createElement("canvas");c.width=sz;c.height=sz;
+      const sz=360,c=document.createElement("canvas");c.width=sz;c.height=sz;
       const ctx=c.getContext("2d");if(!ctx)throw new Error("no canvas");
       const m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;
       ctx.drawImage(img,sx,sy,m,m,0,0,sz,sz);
-      let data=c.toDataURL("image/jpeg",.82);
+      let data=c.toDataURL("image/jpeg",.8);
       try{localStorage.setItem(AV_KEY,data)}catch(err){
+        c.width=200;c.height=200;ctx.drawImage(img,sx,sy,m,m,0,0,200,200);
         data=c.toDataURL("image/jpeg",.55);
         localStorage.setItem(AV_KEY,data);
       }
@@ -386,6 +510,65 @@ $("photoInput").onchange=e=>{
   img.src=url;
 };
 $("rmPhoto").onclick=()=>{try{localStorage.removeItem(AV_KEY);drawAvatar("");$("photoMsg").textContent="Photo removed."}catch(e){$("photoMsg").textContent="Could not remove photo."}};
+function currentStreak(){let s=0,n=d.log[day(new Date())]?0:1;while(d.log[day(ago(n))]){s++;n++}return s}
+function buildBackup(){return{app:"StudyNest",version:1,exportedAt:new Date().toISOString(),data:{plans:d.plans,note:d.note,log:d.log,goal:d.goal,revs:d.revs,scores:d.scores},settings:d.settings||{photoLayout:"card"},streak:currentStreak(),photo:loadAvatar()}}
+function validateBackup(obj){
+  if(!obj||typeof obj!=="object"||Array.isArray(obj))return"Not a valid backup file.";
+  if(obj.app!=="StudyNest"||!obj.data||typeof obj.data!=="object"||Array.isArray(obj.data))return"File is not a StudyNest backup.";
+  const x=obj.data;
+  if(!Array.isArray(x.plans)||x.plans.some(p=>!p||typeof p!=="object"||typeof p.what!=="string"||typeof p.at!=="string"))return"Invalid plans data in backup.";
+  if(typeof x.note!=="string")return"Invalid notes data in backup.";
+  if(!x.log||typeof x.log!=="object"||Array.isArray(x.log))return"Invalid streak/log data in backup.";
+  if(x.goal!==undefined&&(!x.goal||typeof x.goal!=="object"||Array.isArray(x.goal)))return"Invalid goal data in backup.";
+  if(x.revs!==undefined&&!Array.isArray(x.revs))return"Invalid revisions data in backup.";
+  if(x.scores!==undefined&&(!x.scores||typeof x.scores!=="object"||Array.isArray(x.scores)))return"Invalid scores data in backup.";
+  if(obj.settings!==undefined&&(!obj.settings||typeof obj.settings!=="object"||Array.isArray(obj.settings)))return"Invalid settings in backup.";
+  if(obj.photo!==undefined&&obj.photo!==""&&(typeof obj.photo!=="string"||!obj.photo.startsWith("data:image/")))return"Invalid photo data in backup.";
+  return"";
+}
+function applyBackup(obj){
+  const x=obj.data;
+  d={
+    plans:x.plans,
+    note:x.note,
+    log:x.log,
+    goal:x.goal&&typeof x.goal==="object"?Object.assign({name:"",examDate:"",time:"18:00",topics:[]},x.goal):{name:"",examDate:"",time:"18:00",topics:[]},
+    revs:Array.isArray(x.revs)?x.revs:[],
+    scores:x.scores&&typeof x.scores==="object"?x.scores:{},
+    settings:Object.assign({photoLayout:"card"},obj.settings||{})
+  };
+  if(!Array.isArray(d.goal.topics))d.goal.topics=[];
+  store();
+  try{if(obj.photo)localStorage.setItem(AV_KEY,obj.photo);else localStorage.removeItem(AV_KEY)}catch(e){$("backupMsg").textContent="Data restored, but photo could not be saved."}
+  $("gname").value=d.goal.name||"";$("gdate").value=d.goal.examDate||"";$("gtime").value=d.goal.time||"18:00";$("gtopics").value=(d.goal.topics||[]).join("\n");
+  $("note").value=d.note;
+  drawAvatar(loadAvatar());
+  draw();
+}
+$("exportBtn").onclick=()=>{
+  try{
+    const json=JSON.stringify(buildBackup(),null,2);
+    const a=el("a");a.href=URL.createObjectURL(new Blob([json],{type:"application/json"}));
+    a.download="studynest-backup-"+day(new Date())+".json";a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    $("backupMsg").textContent="Backup exported to this device.";
+  }catch(e){$("backupMsg").textContent="Could not export backup."}
+};
+$("importBtn").onclick=()=>{$("backupMsg").textContent="";$("importInput").click()};
+$("importInput").onchange=e=>{
+  const file=e.target.files&&e.target.files[0];e.target.value="";if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let obj;try{obj=JSON.parse(String(r.result||""))}catch(err){$("backupMsg").textContent="Could not read JSON backup file.";return}
+    const err=validateBackup(obj);if(err){$("backupMsg").textContent=err;return}
+    const x=obj.data,summary="Restore backup from "+(obj.exportedAt?obj.exportedAt.slice(0,10):"unknown date")+"?\n\nThis will replace your current data:\n• "+x.plans.length+" plans\n• "+(Array.isArray(x.revs)?x.revs.length:0)+" revisions\n• "+Object.keys(x.scores||{}).length+" scored topics\n• "+Object.keys(x.log||{}).length+" logged days\n• Photo: "+(obj.photo?"included":"none");
+    if(!confirm(summary)){$("backupMsg").textContent="Restore cancelled.";return}
+    applyBackup(obj);
+    if(!$("backupMsg").textContent.includes("photo could not"))$("backupMsg").textContent="Backup restored.";
+  };
+  r.onerror=()=>{$("backupMsg").textContent="Could not read that file."};
+  r.readAsText(file);
+};
 drawAvatar(loadAvatar());
 view("today");draw();
 navigator.serviceWorker?.register("sw.js").catch(()=>{});
